@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Defterim">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Büşra'nın Defteri</title>
+<style>
+:root{
+  --bg:#FFF6F0; --card:#FFFFFF; --ink:#4A3F4B; --muted:#9A8C98; --line:#F3E3DE;
+  --pink:#F28DAA; --pink-d:#C9577C; --pink-soft:#FDE4EC;
+  --lav:#B4A1E8; --lav-soft:#EEE8FB;
+  --mint:#7FCDB4; --mint-d:#3E9479; --mint-soft:#DDF3EA;
+  --peach:#FFBE94; --peach-soft:#FFEBDD; --yellow:#FFCF5C;
+  --r:24px;
+  --shadow:0 6px 22px rgba(214,140,155,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); font-size:16px; line-height:1.4;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23F7D9DF' opacity='.55'%3E%3Cellipse cx='30' cy='34' rx='7' ry='6'/%3E%3Ccircle cx='21' cy='25' r='3'/%3E%3Ccircle cx='27' cy='21' r='3'/%3E%3Ccircle cx='34' cy='21' r='3'/%3E%3Ccircle cx='40' cy='25' r='3'/%3E%3Cellipse cx='90' cy='94' rx='7' ry='6'/%3E%3Ccircle cx='81' cy='85' r='3'/%3E%3Ccircle cx='87' cy='81' r='3'/%3E%3Ccircle cx='94' cy='81' r='3'/%3E%3Ccircle cx='100' cy='85' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  min-height:100vh; overscroll-behavior-y:none;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h2{font-size:18px;margin:0 0 10px;font-weight:800}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 6px) 16px calc(104px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 2px}
+.brand{font-weight:800;font-size:15px;color:var(--pink-d);letter-spacing:.2px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.soft-pink{background:linear-gradient(135deg,#FFE9F0,#FFF4EC)}
+.soft-lav{background:linear-gradient(135deg,#EFE9FD,#FFF1F5)}
+.soft-peach{background:linear-gradient(135deg,#FFEBDD,#FFF6E6)}
+.soft-mint{background:linear-gradient(135deg,#E1F5EE,#F3FBF7)}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+.full{width:100%}
+.chip{background:var(--pink-soft);color:var(--pink-d);font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px}
+.btn{border:0;border-radius:16px;padding:12px 16px;font-weight:800;background:var(--pink);color:#fff;box-shadow:0 3px 0 rgba(201,87,124,.25);transition:transform .08s}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn.ghost{background:var(--pink-soft);color:var(--pink-d);box-shadow:none}
+.btn.mint{background:var(--mint);box-shadow:0 3px 0 rgba(62,148,121,.25)}
+.btn.lav{background:var(--lav);box-shadow:0 3px 0 rgba(120,100,190,.25)}
+.btn.danger{background:#fff;color:#C9475B;border:2px solid #F6C7CF;box-shadow:none}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:12px}
+.btn.big{padding:15px 18px;font-size:17px;flex:1}
+.btn.round{width:48px;min-width:48px;height:48px;padding:0;font-size:24px;border-radius:16px}
+.btn.round.small{width:42px;min-width:42px;height:42px;font-size:20px}
+.link{background:none;border:0;color:var(--pink-d);font-weight:700;padding:4px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.icon-btn{background:#fff;border:1px solid var(--line);width:40px;height:40px;border-radius:14px;font-size:20px;display:grid;place-items:center;padding:0;flex:none}
+.in{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px;background:#FFFCFA;outline:none;transition:border-color .15s}
+.in:focus{border-color:var(--pink)}
+textarea.in{resize:vertical;min-height:70px}
+label.f{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+
+/* hello */
+.hello{display:flex;gap:12px;align-items:center}
+.hello-cat{flex:none;cursor:pointer}
+.hello-title{font-weight:900;font-size:21px;line-height:1.15}
+.bubble{position:relative;margin-top:8px;background:#fff;border-radius:16px;padding:9px 12px;font-size:14px;border:1px solid var(--line)}
+.bubble:before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.cat{display:block;overflow:visible}
+.cat .head{transform-origin:60px 90px;animation:bob 3.2s ease-in-out infinite}
+.cat-happy .head{animation:wiggle 1.4s ease-in-out infinite}
+.cat-sleep .head{animation:breathe 3s ease-in-out infinite}
+.cat .zzz{font:800 14px ui-rounded,system-ui;fill:var(--lav);animation:zz 2.4s ease-in-out infinite;opacity:0}
+.cat .zzz.b{animation-delay:.8s}.cat .zzz.c{animation-delay:1.6s}
+.pet .head{animation:pet .5s ease}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
+@keyframes pet{40%{transform:scale(1.12,.9)}70%{transform:scale(.95,1.06)}}
+
+/* day nav */
+.day-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day-title{text-align:center;display:flex;flex-direction:column;align-items:center}
+.day-title b{font-size:17px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.wd{background:none;border:0;border-radius:14px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.wd small{font-size:11px;color:var(--muted);font-weight:700}
+.wd b{font-size:16px}
+.wd.today b{color:var(--pink-d)}
+.wd.sel{background:var(--pink-soft)}
+.dot{width:16px;height:16px;font-size:11px;font-style:normal;display:grid;place-items:center;border-radius:50%}
+.dot.part{background:var(--peach)}
+.dot.none{background:var(--line)}
+.dot.part,.dot.none{width:7px;height:7px;margin:4.5px 0}
+
+/* progress */
+.bar-wrap{position:relative;margin:4px 0 14px;padding-top:4px}
+.bar{height:12px;background:var(--pink-soft);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.bar-paw{position:absolute;top:-4px;font-size:18px;transform:translateX(-50%);transition:left .6s cubic-bezier(.3,1.4,.5,1)}
+
+/* tasks */
+.add-row{display:flex;gap:8px;margin:6px 0 10px}
+.add-row .time{width:104px;flex:none;padding:11px 6px}
+.tasks,.steps{list-style:none;margin:0;padding:0}
+.task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--line);animation:pop .25s ease}
+.task:last-child{border-bottom:0}
+.check{width:32px;height:32px;flex:none;border-radius:50%;border:2.5px solid var(--pink);background:#fff;display:grid;place-items:center;font-size:15px;padding:0;transition:transform .15s,background .15s}
+.check:active{transform:scale(.85)}
+.done>.check,.done .check{background:var(--pink-soft)}
+.check.sm{width:26px;height:26px;font-size:12px;border-width:2px}
+.tbody{flex:1;display:flex;gap:8px;align-items:baseline;cursor:pointer;min-width:0}
+.ttime{font-size:13px;font-weight:800;color:var(--lav);background:var(--lav-soft);border-radius:8px;padding:2px 6px;flex:none}
+.ttext{word-break:break-word}
+.done .ttext,.steps .done span{text-decoration:line-through;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+
+/* moods */
+.moods{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mood{background:none;border:0;border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;transition:transform .15s}
+.mood span{font-size:28px;filter:grayscale(.5);opacity:.75;transition:.15s}
+.mood small{font-size:10px;color:var(--muted);font-weight:700}
+.mood.on{background:var(--peach-soft);transform:scale(1.06)}
+.mood.on span{filter:none;opacity:1}
+
+/* sticker look */
+.sticker{display:inline-block;line-height:1;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 4px rgba(120,70,80,.22))}
+.board{position:relative;height:210px;border-radius:18px;margin-bottom:10px;overflow:hidden;
+  background:repeating-linear-gradient(#FFFDFB 0 27px,#F6E6E2 27px 28px);border:2px dashed #F3D3DA}
+.board-hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;margin:0;color:var(--muted);font-size:14px}
+.placed{position:absolute;font-size:44px;transform:translate(-50%,-50%) rotate(var(--r));touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:stick .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stick{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.6);opacity:0}}
+.note{margin-top:2px}
+.mini-read{display:flex;align-items:center;gap:8px;cursor:pointer}
+.mini-read span{margin-left:auto;font-size:22px;color:var(--muted)}
+
+/* reading */
+.timer-card{text-align:center;background:linear-gradient(160deg,#FFF1E6,#FDE7EF 60%,#EFE9FD)}
+.timer-card .cat{margin:0 auto}
+.timer{font-size:58px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:2px 0 0}
+.running .timer{color:var(--pink-d)}
+.timer-card select{margin:12px 0 10px;text-align:center}
+.timer-btns{display:flex;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#fff;border-radius:20px;padding:12px 8px;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-weight:900}
+.stat small{color:var(--muted);font-size:12px;font-weight:700}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:120px;margin-top:6px}
+.bcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bcol i{width:70%;max-width:30px;border-radius:9px 9px 5px 5px;background:linear-gradient(var(--lav),var(--pink));min-height:4px}
+.bcol i.zero{background:var(--line)}
+.bcol small{font-size:11px;color:var(--muted);font-weight:700}
+.bcol em{font-style:normal;font-size:11px;font-weight:800;color:var(--pink-d)}
+.tabs{display:flex;background:var(--pink-soft);padding:4px;border-radius:16px;gap:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;border-radius:12px;padding:8px 4px;font-weight:800;font-size:14px;color:var(--pink-d)}
+.tabs button.on{background:#fff;box-shadow:0 2px 6px rgba(201,87,124,.15)}
+.books{list-style:none;margin:0;padding:0}
+.book{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.book:last-child{border-bottom:0}
+.cover{width:46px;height:64px;flex:none;border-radius:6px 10px 10px 6px;display:grid;place-items:center;font-weight:900;font-size:22px;color:hsl(var(--h) 45% 35%);
+  background:linear-gradient(90deg,hsl(var(--h) 60% 72%) 0 6px,hsl(var(--h) 75% 85%) 6px);box-shadow:2px 3px 0 hsl(var(--h) 40% 80%)}
+.binfo{flex:1;display:flex;flex-direction:column;min-width:0}
+.binfo b{word-break:break-word}
+.chev{font-size:22px;color:var(--muted)}
+.stars{display:flex;gap:4px}
+.stars button{border:0;background:none;font-size:30px;padding:0 2px;color:#E9DCD8}
+.stars button.on{color:var(--yellow)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;font-weight:800;font-size:14px}
+.seg button.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-d)}
+.sess{list-style:none;padding:0;margin:0;font-size:14px}
+.sess li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+
+/* goals */
+.ghead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.gemoji{width:52px;height:52px;flex:none;border-radius:18px;background:var(--lav-soft);display:grid;place-items:center;font-size:28px}
+.gtitle{flex:1;display:flex;flex-direction:column;min-width:0}
+.gtitle b{font-size:17px;word-break:break-word}
+.gwhy{margin:0 0 10px;font-style:italic;color:#7D6E7C;font-size:14px}
+.steps li{display:flex;gap:10px;align-items:center;padding:6px 0}
+.gdone{opacity:.85;background:linear-gradient(135deg,#FFF9E8,#fff)}
+.section-toggle{width:100%;background:none;border:0;font-weight:800;font-size:16px;padding:14px 4px;text-align:left;color:var(--ink)}
+.emojis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.emojis button{border:2px solid var(--line);background:#fff;border-radius:12px;font-size:24px;padding:6px 0}
+.emojis button.on{border-color:var(--lav);background:var(--lav-soft)}
+
+/* album */
+.album-head{display:flex;gap:14px;align-items:center}
+.album-head>div:last-child{flex:1}
+.big-num{font-size:34px;font-weight:900;line-height:1.1;margin:4px 0 6px}
+.big-num small{font-size:18px;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.stile{position:relative;border:0;background:#FFFAF7;border-radius:18px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line)}
+.stile .sticker{font-size:38px}
+.stile small{font-size:11px;font-weight:700;text-align:center;line-height:1.15}
+.stile.locked .sticker{filter:grayscale(1) brightness(0);opacity:.12}
+.stile.locked small{color:var(--muted)}
+.cnt{position:absolute;top:4px;right:6px;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:var(--pink);border-radius:99px;padding:1px 6px}
+.how ul{margin:0;padding-left:0;list-style:none}
+.how li{padding:6px 0;display:flex;gap:10px;align-items:flex-start}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.pick-grid button{border:0;background:#FFFAF7;border-radius:16px;padding:8px 0;font-size:36px;border:1px solid var(--line)}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-radius:26px 26px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 22px rgba(214,140,155,.16);border:1px solid var(--line);border-bottom:0}
+.nav button{border:0;background:none;border-radius:18px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:800;font-size:11.5px;color:var(--muted)}
+.nav button span{font-size:23px;transition:transform .2s}
+.nav button.on{background:var(--pink-soft);color:var(--pink-d)}
+.nav button.on span{transform:translateY(-2px) scale(1.1)}
+.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:19;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(74,63,75,.3);display:none;font-variant-numeric:tabular-nums}
+.pill.show{display:block}
+
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:40;display:none}
+#sheet.open{display:block}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(74,63,75,.38);animation:fade .2s}
+.sheet-card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,1,.3,1)}
+.sheet-card:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sheet-card h3{margin:2px 0 6px;font-size:20px;font-weight:900}
+.sheet-actions{display:flex;gap:8px;margin-top:16px}
+.sheet-actions .btn{flex:1}
+@keyframes up{from{transform:translate(-50%,100%)}}
+@keyframes fade{from{opacity:0}}
+
+/* celebrate */
+#celebrate{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(74,63,75,.42);padding:24px}
+#celebrate.open{display:grid;animation:fade .2s}
+.celeb-card{background:#fff;border-radius:30px;padding:24px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 50px rgba(74,63,75,.3);animation:popin .45s cubic-bezier(.3,1.6,.5,1)}
+.celeb-card .sticker{display:block;font-size:96px;margin:6px 0 4px;animation:spin .9s cubic-bezier(.3,1.4,.5,1)}
+.celeb-card h3{margin:6px 0 4px;font-size:22px;font-weight:900}
+.celeb-card p{margin:0 0 14px;color:#7D6E7C}
+.tag{display:inline-block;font-size:12px;font-weight:900;padding:3px 10px;border-radius:99px;background:var(--mint-soft);color:var(--mint-d);margin-bottom:4px}
+.tag.sp{background:#FFF3CF;color:#B07A00}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+@keyframes spin{from{transform:rotate(-200deg) scale(.2)}}
+.welcome{max-width:380px}
+.welcome .note-text{white-space:pre-line;text-align:left;background:var(--peach-soft);border-radius:18px;padding:14px;font-size:15px;margin:10px 0 16px}
+.confetti{position:fixed;top:-40px;z-index:70;pointer-events:none;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;animation:toast 2.6s ease forwards;max-width:90vw;text-align:center}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><main id="main"></main></div>
+<button class="pill" id="timerPill" data-act="tab" data-tab="reading"></button>
+<nav class="nav"><div class="nav-in">
+  <button data-act="tab" data-tab="today"><span>🌸</span>Bugün</button>
+  <button data-act="tab" data-tab="reading"><span>📖</span>Okuma</button>
+  <button data-act="tab" data-tab="goals"><span>🎯</span>Hedefler</button>
+  <button data-act="tab" data-tab="album"><span>🐾</span>Albüm</button>
+</div></nav>
+<div id="sheet"></div>
+<div id="celebrate"></div>
+<noscript>Bu uygulama JavaScript ister 🐾</noscript>
+
+<script>
+/* =========================================================
+   Kişiselleştirme — burayı istediğin gibi değiştirebilirsin
+   ========================================================= */
+const HEDIYE_NOTU = `Bu defter sadece senin için yapıldı.
+
+Günlerini planla, okuduğun kitapları biriktir, hayallerine adım adım yürü. Bitirdiğin her iş, okuduğun her sayfa sana yeni bir sticker kazandıracak.
+
+Her küçük başarın benim için çok kıymetli. Seni seviyorum.`;
+const HEDIYE_IMZA = '— Eşin 💖';
+
+/* ========================= yardımcılar ========================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const pad = n => String(n).padStart(2, '0');
+const dkey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
+const daysBetween = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 86400000);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rand = a => a[Math.floor(Math.random() * a.length)];
+const buzz = (ms = 12) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const WD = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+const fmtDayLong = k => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }).format(parseKey(k));
+const fmtLong = k => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(parseKey(k));
+const fmtShort = k => k ? new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' }).format(parseKey(k)) : '';
+function fmtClock(sec) { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`; }
+function fmtDur(sec) { const m = Math.round(sec / 60); if (m < 1) return '<1 dk'; const h = Math.floor(m / 60); return h ? `${h} sa${m % 60 ? ' ' + (m % 60) + ' dk' : ''}` : `${m} dk`; }
+function hue(str) { let h = 0; for (const c of str) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
+function iyelik(name) { // Büşra -> Büşra'nın
+  const vs = name.toLocaleLowerCase('tr').match(/[aeıioöuü]/g) || ['a'];
+  const h = { a: 'ı', ı: 'ı', o: 'u', u: 'u', e: 'i', i: 'i', ö: 'ü', ü: 'ü' }[vs.pop()];
+  return `${name}'${/[aeıioöuü]$/i.test(name.toLocaleLowerCase('tr')) ? 'n' : ''}${h}n`;
+}
+
+/* ========================= içerik ========================= */
+const STICKER_GROUPS = [
+  { t: 'Kediler 🐱', items: [['🐱', 'Mırmır'], ['😺', 'Gülen Kedi'], ['😸', 'Kıkır Kedi'], ['😹', 'Kahkaha Kedi'], ['😻', 'Aşık Kedi'], ['😽', 'Öpücük Kedi'], ['😼', 'Havalı Kedi'], ['🙀', 'Şaşkın Kedi'], ['🐈', 'Tekir'], ['🐈‍⬛', 'Gece Kedisi'], ['🐾', 'Pati İzi'], ['🧶', 'Yün Yumağı'], ['🐟', 'Balık Ziyafeti'], ['🥛', 'Süt Kasesi']] },
+  { t: 'Tatlılar 🧁', items: [['🧁', 'Kapkek'], ['🍓', 'Çilek'], ['🍰', 'Pasta Dilimi'], ['🍩', 'Donut'], ['🍪', 'Kurabiye'], ['🧋', 'Bubble Tea'], ['🍡', 'Mochi'], ['🍒', 'Kiraz']] },
+  { t: 'Doğa 🌸', items: [['🌸', 'Sakura'], ['🌷', 'Lale'], ['🌻', 'Ayçiçeği'], ['🌈', 'Gökkuşağı'], ['⭐', 'Yıldız'], ['🌙', 'Hilal'], ['☁️', 'Pamuk Bulut'], ['🍀', 'Şans Yoncası'], ['🦋', 'Kelebek'], ['🍄', 'Mantar']] },
+  { t: 'Kitap Köşesi 📚', items: [['📚', 'Kitap Kulesi'], ['📖', 'Açık Kitap'], ['🔖', 'Ayraç'], ['☕', 'Kahve Molası'], ['🕯️', 'Mum Işığı'], ['✏️', 'Kalem'], ['📝', 'Not Defteri'], ['👓', 'Okuma Gözlüğü']] },
+  { t: 'Özel ✨', special: true, items: [['💖', 'Parlayan Kalp'], ['✨', 'Pırıltı'], ['🎀', 'Kurdele'], ['👑', 'Kraliçe Tacı'], ['🦄', 'Unicorn'], ['🏆', 'Kupa'], ['💎', 'Elmas'], ['🌟', 'Süper Yıldız']] },
+].map(g => ({ ...g, items: g.items.map(([e, n]) => ({ e, n, sp: !!g.special })) }));
+const ALL_STICKERS = STICKER_GROUPS.flatMap(g => g.items);
+const stickerByE = e => ALL_STICKERS.find(s => s.e === e) || { e, n: 'Sticker' };
+
+const MOODS = [{ e: '😻', n: 'Aşık' }, { e: '😸', n: 'Mutlu' }, { e: '😺', n: 'İyi' }, { e: '😼', n: 'Havalı' }, { e: '😴', n: 'Yorgun' }, { e: '😿', n: 'Hüzünlü' }, { e: '😾', n: 'Sinirli' }];
+const GOAL_EMOJIS = ['🎯', '📚', '💪', '🧘‍♀️', '✈️', '💰', '🎨', '🎓', '🏃‍♀️', '🌱', '🏡', '💖', '🧠', '🎹', '🍎', '✍️', '🌍', '🐱'];
+const CAT_MSGS = [
+  'Bugün harika şeyler yapacaksın 🌸', 'Bir sayfa bile okusan kazançtır 📖', 'Su içmeyi unutma 💧', 'Mrrr… seni çok seviyorum 💖',
+  'Küçük adımlar, büyük hayaller 🎯', 'Biraz mola ver, gerin, esne 🐈', 'Planın hazırsa ben de hazırım 🐾', 'Bugün kendine nazik ol ✨',
+  'Hadi bir iş bitirelim, sonra sticker! 🎀', 'Sen bu kediye göre dünyanın en iyisisin 😻', 'Kahve mi çay mı? Önce plan 😼', 'Yavaş da olsa ilerliyorsun, gurur duyuyorum 🌷',
+];
+
+/* ========================= durum ========================= */
+const STORE_KEY = 'busra-defter-v1';
+const defaultState = () => ({
+  v: 1,
+  settings: { name: 'Büşra', bookGoal: 12, welcomed: false, lastBackup: null },
+  days: {}, books: [], sessions: [], goals: [], owned: {},
+  timer: { running: false, bookId: '', startedAt: 0, acc: 0 },
+  meta: { streakAwards: {} },
+});
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && s.v) { const d = defaultState(); return { ...d, ...s, settings: { ...d.settings, ...s.settings }, timer: { ...d.timer, ...s.timer }, meta: { ...d.meta, ...s.meta } }; }
+  } catch (e) { console.warn(e); }
+  return defaultState();
+}
+let state = load();
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Kaydedilemedi! Depolama dolu olabilir.'); } }
+const ui = { tab: 'today', day: dkey(), bookTab: 'reading', doneOpen: false, catMsg: rand(CAT_MSGS), focusAdd: false };
+
+const getDay = k => state.days[k] || { tasks: [], note: '', mood: '', stickers: [], rewarded: false };
+const ensureDay = k => (state.days[k] ||= { tasks: [], note: '', mood: '', stickers: [], rewarded: false });
+const secondsOn = k => state.sessions.filter(s => s.date === k).reduce((a, s) => a + s.sec, 0);
+const bookSeconds = id => state.sessions.filter(s => s.bookId === id).reduce((a, s) => a + s.sec, 0);
+const timerSec = () => Math.floor((state.timer.acc + (state.timer.running ? Date.now() - state.timer.startedAt : 0)) / 1000);
+function readingStreak() {
+  const days = new Set(state.sessions.map(s => s.date));
+  let k = dkey(); if (!days.has(k)) k = addDays(k, -1);
+  let n = 0; while (days.has(k)) { n++; k = addDays(k, -1); }
+  return n;
+}
+function greeting() { const h = new Date().getHours(); return h < 5 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 17 ? 'İyi günler' : h < 22 ? 'İyi akşamlar' : 'İyi geceler'; }
+
+/* ========================= çizimler ========================= */
+function catSVG(mood = 'normal', size = 96) {
+  const S = '#4A3F4B';
+  const eyes = {
+    normal: `<ellipse cx="44" cy="60" rx="5" ry="6.5" fill="${S}"/><ellipse cx="76" cy="60" rx="5" ry="6.5" fill="${S}"/><circle cx="46" cy="57.5" r="1.9" fill="#fff"/><circle cx="78" cy="57.5" r="1.9" fill="#fff"/>`,
+    happy: `<path d="M38 63 Q44 54 50 63 M70 63 Q76 54 82 63" fill="none" stroke="${S}" stroke-width="3.2" stroke-linecap="round"/>`,
+    sleep: `<path d="M38 60 Q44 66 50 60 M70 60 Q76 66 82 60" fill="none" stroke="${S}" stroke-width="3.2" stroke-linecap="round"/>`,
+  }[mood];
+  return `<svg class="cat cat-${mood}" viewBox="0 0 120 110" width="${size}" height="${Math.round(size * 110 / 120)}" aria-hidden="true"><g class="head">
+    <path d="M22 52 L27 12 L54 33 Z M98 52 L93 12 L66 33 Z" fill="#FFE3C8" stroke="${S}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M29 40 L31 22 L44 32 Z M91 40 L89 22 L76 32 Z" fill="#F7A8BE"/>
+    <ellipse cx="60" cy="65" rx="44" ry="37" fill="#FFE3C8" stroke="${S}" stroke-width="3"/>
+    <path d="M60 31 v9 M51 33 l2.5 7 M69 33 l-2.5 7" stroke="#EFB27F" stroke-width="3.2" stroke-linecap="round"/>
+    ${eyes}
+    <ellipse cx="33" cy="75" rx="7.5" ry="4.5" fill="#F7A8BE" opacity=".75"/><ellipse cx="87" cy="75" rx="7.5" ry="4.5" fill="#F7A8BE" opacity=".75"/>
+    <path d="M55.5 70 h9 l-4.5 4.5 z" fill="#F28DAA" stroke="${S}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M60 74.5 q-3.5 6 -8.5 3 M60 74.5 q3.5 6 8.5 3" fill="none" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M19 68 L5 64 M19 74 L5 77 M101 68 L115 64 M101 74 L115 77" stroke="${S}" stroke-width="2" stroke-linecap="round"/>
+    ${mood === 'sleep' ? '<text class="zzz" x="98" y="26">z</text><text class="zzz b" x="104" y="18">z</text><text class="zzz c" x="110" y="10">z</text>' : ''}
+  </g></svg>`;
+}
+function progressBar(pct) {
+  return `<div class="bar-wrap"><div class="bar"><i style="width:${pct}%"></i></div><span class="bar-paw" style="left:${Math.max(3, Math.min(97, pct))}%">🐾</span></div>`;
+}
+const header = () => `<header class="top"><div class="brand">🐾 ${esc(iyelik(state.settings.name))} Defteri</div><button class="icon-btn" data-act="settings" aria-label="Ayarlar">⚙️</button></header>`;
+
+/* ========================= BUGÜN ========================= */
+function sortTasks(ts) { return [...ts].sort((a, b) => (a.time ? 0 : 1) - (b.time ? 0 : 1) || (a.time || '').localeCompare(b.time || '')); }
+const taskItem = t => `<li class="task ${t.done ? 'done' : ''}">
+  <button class="check" data-act="toggleTask" data-id="${t.id}" aria-label="${t.done ? 'Geri al' : 'Tamamla'}">${t.done ? '🐾' : ''}</button>
+  <div class="tbody" data-act="editTask" data-id="${t.id}">${t.time ? `<span class="ttime">${t.time}</span>` : ''}<span class="ttext">${esc(t.text)}</span></div>
+</li>`;
+function weekStrip(k) {
+  const mon = addDays(k, -((parseKey(k).getDay() + 6) % 7)), today = dkey();
+  return `<div class="week">${WD.map((w, i) => {
+    const kk = addDays(mon, i), dd = state.days[kk], t = dd ? dd.tasks.length : 0, dn = dd ? dd.tasks.filter(x => x.done).length : 0;
+    const st = !t ? '' : dn === t ? 'full' : dn ? 'part' : 'none';
+    return `<button class="wd ${kk === k ? 'sel' : ''} ${kk === today ? 'today' : ''}" data-act="pickDay" data-id="${kk}"><small>${w}</small><b>${parseKey(kk).getDate()}</b><i class="dot ${st}">${st === 'full' ? '🐾' : ''}</i></button>`;
+  }).join('')}</div>`;
+}
+function viewToday() {
+  const k = ui.day, day = getDay(k), today = dkey();
+  const done = day.tasks.filter(t => t.done).length, total = day.tasks.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const prev = state.days[addDays(k, -1)];
+  const leftover = k === today && prev ? prev.tasks.filter(t => !t.done).length : 0;
+  const readMin = Math.round(secondsOn(k) / 60);
+  return `${header()}
+  <section class="card hello soft-pink">
+    <div class="hello-cat" data-act="petCat">${catSVG(total && done === total ? 'happy' : 'normal', 92)}</div>
+    <div><div class="hello-title">${greeting()}, ${esc(state.settings.name)}!</div><div class="bubble">${esc(ui.catMsg)}</div></div>
+  </section>
+  <section class="card">
+    <div class="day-nav">
+      <button class="icon-btn" data-act="dayShift" data-id="-1" aria-label="Önceki gün">‹</button>
+      <div class="day-title"><b>${fmtDayLong(k)}</b>${k !== today ? `<button class="link" data-act="pickDay" data-id="${today}">Bugüne dön</button>` : '<span class="muted small">Bugün</span>'}</div>
+      <button class="icon-btn" data-act="dayShift" data-id="1" aria-label="Sonraki gün">›</button>
+    </div>
+    ${weekStrip(k)}
+  </section>
+  <section class="card">
+    <div class="row between"><h2>Günün planı</h2>${total ? `<span class="chip">${done}/${total}</span>` : ''}</div>
+    ${total ? progressBar(pct) : ''}
+    <form class="add-row" data-form="addTask">
+      <input class="in" name="text" placeholder="Yeni bir iş ekle…" autocomplete="off" required maxlength="140" enterkeyhint="done">
+      <input class="in time" type="time" name="time" aria-label="Saat (isteğe bağlı)">
+      <button class="btn round" aria-label="Ekle">+</button>
+    </form>
+    ${leftover ? `<button class="btn ghost full small" data-act="carryOver" style="margin-bottom:8px">Dünden ${leftover} iş kaldı → bugüne taşı</button>` : ''}
+    <ul class="tasks">${sortTasks(day.tasks).map(taskItem).join('') || `<li class="empty">${catSVG('sleep', 64)}Henüz plan yok. İlk işi ekleyelim mi?</li>`}</ul>
+    ${total && done === total ? `<p class="center small" style="margin:8px 0 0">Hepsi bitti! Kediniz gurur duyuyor 😻</p>` : ''}
+  </section>
+  <section class="card">
+    <h2>Bugün nasıl hissediyorsun?</h2>
+    <div class="moods">${MOODS.map(m => `<button class="mood ${day.mood === m.e ? 'on' : ''}" data-act="mood" data-id="${m.e}"><span>${m.e}</span><small>${m.n}</small></button>`).join('')}</div>
+  </section>
+  <section class="card">
+    <div class="row between"><h2 style="margin:0">Günün sayfası</h2><button class="btn ghost small" data-act="pickSticker">+ Sticker</button></div>
+    <div class="board" id="board" style="margin-top:10px">${day.stickers.map(s => `<span class="placed sticker" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%;--r:${s.r}deg">${s.e}</span>`).join('')}${day.stickers.length ? '' : '<p class="board-hint">Kazandığın stickerları buraya yapıştır,<br>parmağınla sürükleyip yerleştir 🐾</p>'}</div>
+    <textarea class="in note" id="dayNote" placeholder="Bugüne dair küçük bir not…" rows="3" maxlength="2000">${esc(day.note)}</textarea>
+  </section>
+  <section class="card mini-read" data-act="tab" data-tab="reading">📖 ${readMin ? `${k === today ? 'Bugün' : 'Bu gün'} <b>${fmtDur(secondsOn(k))}</b> kitap okudun` : k === today ? 'Bugün henüz okumadın — birkaç sayfaya ne dersin?' : 'Bu gün okuma kaydı yok'}<span>›</span></section>`;
+}
+
+/* ========================= OKUMA ========================= */
+function bookCard(b) {
+  const s = bookSeconds(b.id), n = state.sessions.filter(x => x.bookId === b.id).length;
+  const meta = b.status === 'done' ? `Bitti: ${fmtShort(b.finishedAt)}${b.rating ? ' · ' + '⭐'.repeat(b.rating) : ''}${s ? ' · ' + fmtDur(s) : ''}`
+    : s ? `${fmtDur(s)} · ${n} oturum` : b.status === 'want' ? 'Okunacaklar listesinde' : 'Henüz süre tutulmadı';
+  return `<li class="book" data-act="openBook" data-id="${b.id}">
+    <div class="cover" style="--h:${hue(b.title)}">${esc((b.title.trim()[0] || '?').toLocaleUpperCase('tr'))}</div>
+    <div class="binfo"><b>${esc(b.title)}</b><span class="muted small">${esc(b.author || 'Yazar belirtilmedi')}</span><span class="small">${meta}</span></div>
+    <span class="chev">›</span></li>`;
+}
+function viewReading() {
+  const T = state.timer, active = T.running || T.acc > 0, reading = state.books.filter(b => b.status === 'reading');
+  if (T.bookId && !state.books.some(b => b.id === T.bookId)) T.bookId = '';
+  const today = dkey(), yr = today.slice(0, 4);
+  const doneYr = state.books.filter(b => b.status === 'done' && (b.finishedAt || '').startsWith(yr)).length;
+  const days7 = [...Array(7)].map((_, i) => addDays(today, i - 6)), mins = days7.map(k => Math.round(secondsOn(k) / 60)), max = Math.max(30, ...mins);
+  const lists = { reading, want: state.books.filter(b => b.status === 'want'), done: state.books.filter(b => b.status === 'done').sort((a, b) => (b.finishedAt || '').localeCompare(a.finishedAt || '')) };
+  const cur = lists[ui.bookTab];
+  const curBook = state.books.find(b => b.id === T.bookId);
+  return `${header()}
+  <section class="card timer-card ${T.running ? 'running' : ''}">
+    ${catSVG(T.running ? 'sleep' : active ? 'normal' : 'happy', 86)}
+    <div class="timer" id="timerDisplay">${fmtClock(timerSec())}</div>
+    <div class="muted small">${T.running ? `${curBook ? '“' + esc(curBook.title) + '” okunuyor… ' : 'Okuma zamanı… '}kedi uyuyor, sessiz ol 🤫` : active ? 'Mola verdin ☕ Devam edince süre kaldığı yerden sayar' : 'Kitabını seç ve başla'}</div>
+    <select class="in" data-change="timerBook" aria-label="Kitap">
+      <option value="">— Kitap seçmeden —</option>
+      ${reading.map(b => `<option value="${b.id}" ${T.bookId === b.id ? 'selected' : ''}>${esc(b.title)}</option>`).join('')}
+    </select>
+    <div class="timer-btns">
+      ${!active ? '<button class="btn big" data-act="timerStart">▶ Başla</button>' : ''}
+      ${T.running ? '<button class="btn big ghost" data-act="timerPause">⏸ Mola</button>' : ''}
+      ${active && !T.running ? '<button class="btn big ghost" data-act="timerResume">▶ Devam</button>' : ''}
+      ${active ? '<button class="btn big mint" data-act="timerFinish">✓ Bitir</button>' : ''}
+    </div>
+    ${active ? '<button class="link" data-act="timerReset" style="margin-top:8px">Süreyi sıfırla</button>' : ''}
+  </section>
+  <div class="stats">
+    <div class="stat"><b>${fmtDur(secondsOn(today)).replace('<1 dk', '0 dk')}</b><small>Bugün</small></div>
+    <div class="stat"><b>${readingStreak()} 🔥</b><small>Günlük seri</small></div>
+    <div class="stat"><b>${doneYr}<span class="muted" style="font-size:15px">/${state.settings.bookGoal}</span></b><small>${yr} kitap</small></div>
+  </div>
+  <section class="card">
+    <h2>Son 7 gün</h2>
+    <div class="bars">${days7.map((k, i) => `<div class="bcol">${mins[i] ? `<em>${mins[i]}</em>` : ''}<i class="${mins[i] ? '' : 'zero'}" style="height:${Math.max(4, mins[i] / max * 90)}px"></i><small>${WD[(parseKey(k).getDay() + 6) % 7]}</small></div>`).join('')}</div>
+    <div style="margin-top:14px" class="small"><b>${yr} hedefi:</b> ${doneYr} / ${state.settings.bookGoal} kitap</div>
+    ${progressBar(Math.min(100, Math.round(doneYr / Math.max(1, state.settings.bookGoal) * 100)))}
+  </section>
+  <section class="card">
+    <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">Kitaplarım</h2><button class="btn small" data-act="newBook">+ Kitap</button></div>
+    <div class="tabs">
+      ${[['reading', 'Okuyorum'], ['want', 'Okuyacağım'], ['done', 'Bitirdim']].map(([v, l]) => `<button class="${ui.bookTab === v ? 'on' : ''}" data-act="bookTab" data-id="${v}">${l} (${lists[v].length})</button>`).join('')}
+    </div>
+    <ul class="books">${cur.map(bookCard).join('') || `<li class="empty">${catSVG('sleep', 60)}${{ reading: 'Şu an okuduğun bir kitap ekle 📖', want: 'Okumak istediğin kitapları buraya yaz 📝', done: 'Bitirdiğin kitaplar burada birikecek 📚' }[ui.bookTab]}</li>`}</ul>
+  </section>`;
+}
+
+/* ========================= HEDEFLER ========================= */
+function dueText(g) {
+  if (!g.due) return 'Tarih belirlenmedi';
+  if (g.doneAt) return fmtLong(g.due);
+  const d = daysBetween(dkey(), g.due);
+  return `${fmtLong(g.due)} · ${d > 0 ? d + ' gün kaldı' : d === 0 ? 'Bugün! 💪' : Math.abs(d) + ' gün geçti'}`;
+}
+function goalCard(g) {
+  const total = g.steps.length, dn = g.steps.filter(s => s.done).length;
+  const pct = g.doneAt ? 100 : total ? Math.round(dn / total * 100) : 0;
+  return `<section class="card goal ${g.doneAt ? 'gdone' : ''}">
+    <div class="ghead"><div class="gemoji">${g.emoji || '🎯'}</div><div class="gtitle"><b>${esc(g.title)}</b><span class="small muted">${dueText(g)}</span></div><button class="icon-btn" data-act="editGoal" data-id="${g.id}" aria-label="Düzenle">✏️</button></div>
+    ${g.why ? `<p class="gwhy">“${esc(g.why)}”</p>` : ''}
+    <div class="row between small"><span class="muted">${total ? `${dn}/${total} adım` : g.doneAt ? '' : 'Adım ekleyerek ilerlemeni takip et'}</span><b>%${pct}</b></div>
+    ${progressBar(pct)}
+    <ul class="steps">${g.steps.map(s => `<li class="${s.done ? 'done' : ''}"><button class="check sm" data-act="toggleStep" data-id="${g.id}" data-step="${s.id}" aria-label="Adım">${s.done ? '🐾' : ''}</button><span>${esc(s.text)}</span></li>`).join('')}</ul>
+    ${g.doneAt ? `<div class="small center" style="margin-top:6px">🏆 ${fmtLong(g.doneAt)} tarihinde tamamlandı</div>` : `
+    <form class="add-row" data-form="addStep" style="margin-top:8px"><input type="hidden" name="goalId" value="${g.id}"><input class="in" name="text" placeholder="Yeni adım ekle…" required maxlength="120" autocomplete="off"><button class="btn round small lav" aria-label="Adım ekle">+</button></form>
+    ${!total ? `<button class="btn mint full" data-act="completeGoal" data-id="${g.id}">Bu hedefi tamamladım 🎉</button>` : ''}`}
+  </section>`;
+}
+function viewGoals() {
+  const active = state.goals.filter(g => !g.doneAt).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+  const done = state.goals.filter(g => g.doneAt).sort((a, b) => b.doneAt.localeCompare(a.doneAt));
+  return `${header()}
+  <section class="card hello soft-lav">
+    <div class="hello-cat" data-act="petCat">${catSVG('happy', 84)}</div>
+    <div><div class="hello-title">Hayallerim &amp; Hedeflerim</div><div class="bubble">${active.length ? `${active.length} hedefin üzerinde çalışıyorsun. Adım adım! 🐾` : 'Büyük hayaller küçük adımlarla başlar ✨'}</div></div>
+  </section>
+  <button class="btn lav full" data-act="newGoal">+ Yeni hedef</button>
+  ${active.map(goalCard).join('') || `<div class="card empty">${catSVG('sleep', 64)}Henüz bir hedef yok. Bu yıl neyi başarmak istersin?</div>`}
+  ${done.length ? `<button class="section-toggle" data-act="toggleDoneGoals">🏆 Tamamlananlar (${done.length}) ${ui.doneOpen ? '▴' : '▾'}</button>${ui.doneOpen ? done.map(goalCard).join('') : ''}` : ''}`;
+}
+
+/* ========================= ALBÜM ========================= */
+function viewAlbum() {
+  const n = ALL_STICKERS.filter(s => state.owned[s.e]).length;
+  return `${header()}
+  <section class="card soft-peach album-head"><div>${catSVG('happy', 76)}</div><div><div class="hello-title">Sticker Albümüm</div><div class="big-num">${n}<small> / ${ALL_STICKERS.length}</small></div>${progressBar(Math.round(n / ALL_STICKERS.length * 100))}</div></section>
+  ${STICKER_GROUPS.map(g => `<section class="card"><h2>${g.t}</h2><div class="sgrid">${g.items.map(s => state.owned[s.e]
+    ? `<button class="stile" data-act="showSticker" data-id="${s.e}"><span class="sticker">${s.e}</span><small>${s.n}</small>${state.owned[s.e] > 1 ? `<i class="cnt">x${state.owned[s.e]}</i>` : ''}</button>`
+    : `<div class="stile locked"><span class="sticker">${s.e}</span><small>???</small></div>`).join('')}</div></section>`).join('')}
+  <section class="card how soft-mint"><h2>Nasıl kazanılır?</h2><ul>
+    <li><span>🌸</span><span>Günün <b>tüm işlerini</b> bitir → 1 sticker</span></li>
+    <li><span>📖</span><span><b>10 dakika</b> ve üzeri kitap oku → 1 sticker</span></li>
+    <li><span>📚</span><span>Bir <b>kitabı bitir</b> → özel sticker ✨</span></li>
+    <li><span>🎯</span><span>Bir <b>hedefi tamamla</b> → özel sticker ✨</span></li>
+    <li><span>🔥</span><span>Her <b>7 günlük okuma serisi</b> → özel sticker ✨</span></li>
+  </ul><p class="small muted" style="margin:8px 0 0">Kazandığın stickerları “Bugün” sayfasındaki defterine yapıştırabilirsin.</p></section>`;
+}
+
+/* ========================= ödüller ========================= */
+function award(reason, { special = false, exact = null } = {}) {
+  let pick;
+  if (exact) pick = stickerByE(exact);
+  else {
+    const pool = ALL_STICKERS.filter(s => s.sp === special);
+    let unowned = pool.filter(s => !state.owned[s.e]);
+    if (!unowned.length && special) unowned = ALL_STICKERS.filter(s => !state.owned[s.e]);
+    pick = rand(unowned.length ? unowned : pool);
+  }
+  const isNew = !state.owned[pick.e];
+  state.owned[pick.e] = (state.owned[pick.e] || 0) + 1;
+  save();
+  celebrate({ title: reason, sticker: pick, isNew });
+}
+const celebQ = []; let celebOn = false;
+function celebrate(item) { celebQ.push(item); if (!celebOn) nextCeleb(); }
+function nextCeleb() {
+  const it = celebQ.shift(), o = $('#celebrate');
+  if (!it) { celebOn = false; o.classList.remove('open'); return; }
+  celebOn = true; confetti(); buzz([20, 40, 20]);
+  o.innerHTML = it.html || `<div class="celeb-card"><div class="sticker">${it.sticker.e}</div>
+    <div class="tag ${it.sticker.sp ? 'sp' : ''}">${it.isNew ? (it.sticker.sp ? 'YENİ ÖZEL STICKER ✨' : 'YENİ STICKER') : 'BİR TANE DAHA!'}</div>
+    <h3>${esc(it.sticker.n)}</h3><p>${esc(it.title)}</p><button class="btn full" data-act="closeCeleb">Albüme ekle 🐾</button></div>`;
+  o.classList.add('open');
+}
+function confetti() {
+  const em = ['🐾', '💖', '✨', '🌸', '⭐', '🎀'];
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span'); s.className = 'confetti'; s.textContent = rand(em);
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 1.8 + Math.random() * 1.8 + 's'; s.style.animationDelay = Math.random() * .5 + 's'; s.style.fontSize = 16 + Math.random() * 16 + 'px';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 4500);
+  }
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2700); }
+
+/* ========================= alt sayfa ========================= */
+function openSheet(html) {
+  const w = $('#sheet');
+  w.innerHTML = `<div class="sheet-backdrop" data-act="closeSheet"></div><div class="sheet-card" role="dialog" aria-modal="true">${html}</div>`;
+  w.classList.add('open');
+  return $('.sheet-card', w);
+}
+function closeSheet() { const w = $('#sheet'); w.classList.remove('open'); w.innerHTML = ''; }
+
+function taskSheet(id) {
+  const t = getDay(ui.day).tasks.find(x => x.id === id); if (!t) return;
+  openSheet(`<h3>İşi düzenle</h3><form data-form="editTask"><input type="hidden" name="id" value="${t.id}">
+    <label class="f">Ne yapılacak?</label><input class="in" name="text" value="${esc(t.text)}" required maxlength="140">
+    <label class="f">Saat (isteğe bağlı)</label><input class="in" type="time" name="time" value="${t.time || ''}">
+    <label class="f">Başka bir güne taşı</label><input class="in" type="date" name="date" value="${ui.day}">
+    <div class="sheet-actions"><button type="button" class="btn danger" data-act="delTask" data-id="${t.id}">Sil</button><button class="btn">Kaydet</button></div></form>`);
+}
+function bookSheet(id) {
+  const b = state.books.find(x => x.id === id), isNew = !b;
+  const bb = b || { title: '', author: '', status: ui.bookTab, rating: 0, quote: '' };
+  const sess = b ? state.sessions.filter(s => s.bookId === b.id).sort((a, c) => c.at - a.at) : [];
+  openSheet(`<h3>${isNew ? 'Yeni kitap 📖' : 'Kitap'}</h3>
+  <form data-form="saveBook"><input type="hidden" name="id" value="${b ? b.id : ''}"><input type="hidden" name="status" value="${bb.status}"><input type="hidden" name="rating" value="${bb.rating || 0}">
+    <label class="f">Kitabın adı</label><input class="in" name="title" value="${esc(bb.title)}" required maxlength="120" ${isNew ? 'autofocus' : ''}>
+    <label class="f">Yazar</label><input class="in" name="author" value="${esc(bb.author)}" maxlength="80">
+    <label class="f">Durum</label>
+    <div class="seg">${[['want', 'Okuyacağım'], ['reading', 'Okuyorum'], ['done', 'Bitirdim']].map(([v, l]) => `<button type="button" class="${bb.status === v ? 'on' : ''}" data-act="segStatus" data-id="${v}">${l}</button>`).join('')}</div>
+    <label class="f">Puanım</label>
+    <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= (bb.rating || 0) ? 'on' : ''}" data-act="segRate" data-id="${n}" aria-label="${n} yıldız">★</button>`).join('')}</div>
+    <label class="f">En sevdiğim alıntı / notlarım</label><textarea class="in" name="quote" rows="3" maxlength="2000" placeholder="Altını çizdiğin bir cümle…">${esc(bb.quote)}</textarea>
+    <div class="sheet-actions">${isNew ? '' : `<button type="button" class="btn danger" data-act="delBook" data-id="${b.id}">Sil</button>`}<button class="btn">${isNew ? 'Ekle' : 'Kaydet'}</button></div>
+  </form>
+  ${b && b.status !== 'done' ? `<button class="btn mint full" style="margin-top:10px" data-act="readThis" data-id="${b.id}">▶ Bu kitapla okumaya başla</button>` : ''}
+  ${sess.length ? `<label class="f">Okuma geçmişi · toplam ${fmtDur(bookSeconds(b.id))}</label><ul class="sess">${sess.slice(0, 30).map(s => `<li><span>${fmtLong(s.date)}</span><b>${fmtDur(s.sec)}</b></li>`).join('')}</ul>` : ''}`);
+}
+function goalSheet(id) {
+  const g = state.goals.find(x => x.id === id), isNew = !g;
+  const gg = g || { title: '', emoji: '🎯', due: '', why: '', steps: [] };
+  openSheet(`<h3>${isNew ? 'Yeni hedef ✨' : 'Hedefi düzenle'}</h3>
+  <form data-form="saveGoal"><input type="hidden" name="id" value="${g ? g.id : ''}"><input type="hidden" name="emoji" value="${gg.emoji}">
+    <label class="f">Hedefin ne?</label><input class="in" name="title" value="${esc(gg.title)}" required maxlength="100" placeholder="Örn: Bu yıl 20 kitap okumak">
+    <label class="f">Simge</label><div class="emojis">${GOAL_EMOJIS.map(e => `<button type="button" class="${e === gg.emoji ? 'on' : ''}" data-act="segEmoji" data-id="${e}">${e}</button>`).join('')}</div>
+    <label class="f">Hedef tarihi</label><input class="in" type="date" name="due" value="${gg.due || ''}">
+    <label class="f">Neden istiyorum?</label><textarea class="in" name="why" rows="2" maxlength="300" placeholder="Seni motive eden küçük bir cümle…">${esc(gg.why)}</textarea>
+    ${isNew ? '<label class="f">Adımlar (her satıra bir adım)</label><textarea class="in" name="steps" rows="4" maxlength="2000" placeholder="İlk adım\nİkinci adım\n…"></textarea>' : ''}
+    ${g && g.steps.length ? `<label class="f">Adımları sil</label><ul class="sess">${g.steps.map(s => `<li><span>${esc(s.text)}</span><button type="button" class="link" data-act="delStep" data-id="${g.id}" data-step="${s.id}">kaldır</button></li>`).join('')}</ul>` : ''}
+    <div class="sheet-actions">${isNew ? '' : `<button type="button" class="btn danger" data-act="delGoal" data-id="${g.id}">Sil</button>`}<button class="btn lav">${isNew ? 'Oluştur' : 'Kaydet'}</button></div>
+  </form>`);
+}
+function stickerPickSheet() {
+  const owned = ALL_STICKERS.filter(s => state.owned[s.e]);
+  openSheet(`<h3>Sticker yapıştır</h3><p class="small muted" style="margin:0 0 12px">Birine dokun, defterine yapışsın. Kaldırmak için defterdeki stickera dokun.</p>
+  ${owned.length ? `<div class="pick-grid">${owned.map(s => `<button class="sticker" data-act="placeSticker" data-id="${s.e}" aria-label="${esc(s.n)}">${s.e}</button>`).join('')}</div>` : '<p class="empty">Henüz stickerın yok. Bir iş bitir ya da kitap oku! 🐾</p>'}`);
+}
+function settingsSheet() {
+  const S = state.settings;
+  openSheet(`<h3>Ayarlar ⚙️</h3>
+  <form data-form="saveSettings">
+    <label class="f">Adın</label><input class="in" name="name" value="${esc(S.name)}" required maxlength="30">
+    <label class="f">${new Date().getFullYear()} kitap hedefi</label><input class="in" type="number" name="bookGoal" min="1" max="500" value="${S.bookGoal}">
+    <div class="sheet-actions"><button class="btn">Kaydet</button></div>
+  </form>
+  <label class="f">Yedekleme 💾</label>
+  <p class="small muted" style="margin:0 0 8px">Tüm bilgiler sadece bu telefonda saklanır. Arada bir yedek almak iyi fikir.${S.lastBackup ? ' Son yedek: ' + fmtLong(S.lastBackup) : ' Henüz yedek alınmadı.'}</p>
+  <div class="row"><button class="btn ghost" style="flex:1" data-act="exportData">Yedek al</button><button class="btn ghost" style="flex:1" data-act="importData">Yedekten yükle</button></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" style="flex:1" data-act="showWelcome">💌 Notu tekrar oku</button></div>
+  <div class="row" style="margin-top:22px"><button class="btn danger" style="flex:1" data-act="resetAll">Her şeyi sil</button></div>`);
+}
+function showWelcome(first) {
+  celebrate({
+    html: `<div class="celeb-card welcome">${catSVG('happy', 110)}<h3>Hoş geldin ${esc(state.settings.name)} 💖</h3>
+    <div class="note-text">${esc(HEDIYE_NOTU)}\n\n<b>${esc(HEDIYE_IMZA)}</b></div>
+    <button class="btn full" data-act="${first ? 'welcomeDone' : 'closeCeleb'}">${first ? 'Hadi başlayalım 🐾' : 'Kapat'}</button></div>`
+  });
+}
+
+/* ========================= eylemler ========================= */
+const ACTIONS = {
+  tab: (_, el) => { ui.tab = el.dataset.tab; render(); window.scrollTo({ top: 0 }); },
+  settings: settingsSheet,
+  closeSheet,
+  closeCeleb: () => { $('#celebrate').classList.remove('open'); setTimeout(nextCeleb, 200); },
+  welcomeDone: () => { state.settings.welcomed = true; save(); ACTIONS.closeCeleb(); award('İlk stickerın! Defterine hoş geldin.', { exact: '🐱' }); },
+  showWelcome: () => { closeSheet(); showWelcome(false); },
+  petCat: (_, el) => {
+    let m; do { m = rand(CAT_MSGS); } while (m === ui.catMsg && CAT_MSGS.length > 1);
+    ui.catMsg = m; buzz(8);
+    const b = el.parentElement.querySelector('.bubble'); if (b && ui.tab === 'today') b.textContent = m;
+    const svg = el.querySelector('svg'); svg.classList.remove('pet'); void svg.offsetWidth; svg.classList.add('pet');
+  },
+  // gün
+  dayShift: id => { ui.day = addDays(ui.day, +id); render(); },
+  pickDay: id => { ui.day = id; render(); },
+  toggleTask: id => {
+    const day = ensureDay(ui.day), t = day.tasks.find(x => x.id === id); if (!t) return;
+    t.done = !t.done; t.doneAt = t.done ? Date.now() : null; buzz(t.done ? 15 : 6);
+    save(); render();
+    if (t.done && day.tasks.every(x => x.done) && !day.rewarded && ui.day === dkey()) { day.rewarded = true; save(); setTimeout(() => award('Günün tüm işlerini bitirdin! 🎉'), 350); }
+  },
+  editTask: taskSheet,
+  delTask: id => { const day = ensureDay(ui.day); day.tasks = day.tasks.filter(x => x.id !== id); save(); closeSheet(); render(); },
+  carryOver: () => {
+    const prevK = addDays(ui.day, -1), prev = state.days[prevK], day = ensureDay(ui.day);
+    const left = prev.tasks.filter(t => !t.done);
+    day.tasks.push(...left.map(t => ({ ...t, id: uid() })));
+    prev.tasks = prev.tasks.filter(t => t.done);
+    save(); render(); toast(`${left.length} iş bugüne taşındı 🐾`);
+  },
+  mood: id => { const day = ensureDay(ui.day); day.mood = day.mood === id ? '' : id; buzz(8); save(); render(); },
+  pickSticker: stickerPickSheet,
+  placeSticker: e => {
+    const day = ensureDay(ui.day);
+    day.stickers.push({ id: uid(), e, x: 12 + Math.random() * 76, y: 18 + Math.random() * 64, r: Math.round(Math.random() * 30 - 15) });
+    buzz(10); save(); closeSheet(); render();
+  },
+  // okuma
+  timerStart: () => { const T = state.timer; T.running = true; T.startedAt = Date.now(); T.acc = 0; T.bookId = $('[data-change=timerBook]')?.value || ''; buzz(15); save(); render(); },
+  timerPause: () => { const T = state.timer; T.acc += Date.now() - T.startedAt; T.running = false; save(); render(); },
+  timerResume: () => { const T = state.timer; T.running = true; T.startedAt = Date.now(); save(); render(); },
+  timerReset: () => { if (!confirm('Süre sıfırlansın mı? Bu oturum kaydedilmez.')) return; Object.assign(state.timer, { running: false, acc: 0, startedAt: 0 }); save(); render(); },
+  timerFinish: () => {
+    const sec = timerSec(), T = state.timer;
+    Object.assign(T, { running: false, acc: 0, startedAt: 0 });
+    if (sec < 60) { save(); render(); toast('1 dakikadan kısa oturumlar kaydedilmiyor 🐾'); return; }
+    const today = dkey();
+    state.sessions.push({ id: uid(), bookId: T.bookId || '', date: today, sec, at: Date.now() });
+    save(); render();
+    const book = state.books.find(b => b.id === T.bookId);
+    toast(`${fmtDur(sec)} okuma kaydedildi${book ? ' · ' + book.title : ''} 📖`);
+    if (sec >= 600) setTimeout(() => award(`${fmtDur(sec)} kitap okudun, harikasın! 📖`), 300);
+    const st = readingStreak();
+    if (st > 0 && st % 7 === 0 && !state.meta.streakAwards[today]) { state.meta.streakAwards[today] = st; save(); setTimeout(() => award(`${st} gündür her gün okuyorsun! 🔥`, { special: true }), 400); }
+  },
+  bookTab: id => { ui.bookTab = id; render(); },
+  newBook: () => bookSheet(null),
+  openBook: bookSheet,
+  segStatus: (v, el) => { const f = el.closest('form'); f.status.value = v; $$('.seg button', f).forEach(b => b.classList.toggle('on', b.dataset.id === v)); },
+  segRate: (v, el) => { const f = el.closest('form'); const n = f.rating.value === v ? 0 : +v; f.rating.value = n; $$('.stars button', f).forEach(b => b.classList.toggle('on', +b.dataset.id <= n)); },
+  delBook: id => {
+    if (!confirm('Bu kitap silinsin mi? Okuma süreleri istatistiklerde kalır.')) return;
+    state.books = state.books.filter(b => b.id !== id); state.sessions.forEach(s => { if (s.bookId === id) s.bookId = ''; });
+    if (state.timer.bookId === id) state.timer.bookId = '';
+    save(); closeSheet(); render();
+  },
+  readThis: id => {
+    const T = state.timer; if (T.running || T.acc) { toast('Önce açık olan oturumu bitir ⏱️'); return; }
+    const b = state.books.find(x => x.id === id); if (b && b.status === 'want') b.status = 'reading';
+    Object.assign(T, { running: true, startedAt: Date.now(), acc: 0, bookId: id });
+    closeSheet(); ui.tab = 'reading'; ui.bookTab = 'reading'; buzz(15); save(); render(); window.scrollTo({ top: 0 });
+  },
+  // hedefler
+  newGoal: () => goalSheet(null),
+  editGoal: goalSheet,
+  segEmoji: (v, el) => { const f = el.closest('form'); f.emoji.value = v; $$('.emojis button', f).forEach(b => b.classList.toggle('on', b.dataset.id === v)); },
+  toggleStep: (id, el) => {
+    const g = state.goals.find(x => x.id === id), s = g && g.steps.find(x => x.id === el.dataset.step); if (!s) return;
+    s.done = !s.done; buzz(s.done ? 15 : 6);
+    const all = g.steps.every(x => x.done);
+    const finishing = all && !g.doneAt; if (!all) g.doneAt = null; if (finishing) g.doneAt = dkey();
+    save(); render();
+    if (finishing) finishGoal(g);
+  },
+  delStep: (id, el) => { const g = state.goals.find(x => x.id === id); g.steps = g.steps.filter(s => s.id !== el.dataset.step); save(); render(); goalSheet(id); },
+  completeGoal: id => { const g = state.goals.find(x => x.id === id); g.doneAt = dkey(); save(); render(); finishGoal(g); },
+  delGoal: id => { if (!confirm('Bu hedef silinsin mi?')) return; state.goals = state.goals.filter(g => g.id !== id); save(); closeSheet(); render(); },
+  toggleDoneGoals: () => { ui.doneOpen = !ui.doneOpen; render(); },
+  // albüm
+  showSticker: e => { const s = stickerByE(e); celebrate({ html: `<div class="celeb-card"><div class="sticker">${s.e}</div><h3>${esc(s.n)}</h3><p>Albümünde ${state.owned[e]} tane var</p><button class="btn full" data-act="closeCeleb">Tamam</button></div>` }); },
+  // ayarlar
+  exportData: async () => {
+    const name = `defter-yedek-${dkey()}.json`;
+    const file = new File([JSON.stringify(state, null, 1)], name, { type: 'application/json' });
+    const done = () => { state.settings.lastBackup = dkey(); save(); settingsSheet(); toast('Yedek hazır 💾'); };
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: 'Defter yedeği' }); done(); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000); done();
+  },
+  importData: () => {
+    const inp = $('#importFile');
+    inp.onchange = async () => {
+      const f = inp.files[0]; if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (!data || !data.v || !data.days) throw new Error('format');
+        if (!confirm('Yedek yüklensin mi? Şu anki bilgilerin yerini alacak.')) return;
+        localStorage.setItem(STORE_KEY, JSON.stringify(data)); state = load(); closeSheet(); render(); toast('Yedek yüklendi 🐾');
+      } catch (e) { alert('Bu dosya okunamadı. Doğru yedek dosyası mı?'); }
+    };
+    inp.click();
+  },
+  resetAll: () => {
+    if (!confirm('Tüm planlar, kitaplar, hedefler ve stickerlar silinecek. Emin misin?')) return;
+    if (!confirm('Gerçekten emin misin? Bu geri alınamaz.')) return;
+    localStorage.removeItem(STORE_KEY); state = load(); closeSheet(); ui.tab = 'today'; render(); showWelcome(true);
+  },
+};
+function finishGoal(g) { setTimeout(() => award(`“${g.title}” hedefini tamamladın! Gurur duyuyorum 🏆`, { special: true }), 350); }
+
+const FORMS = {
+  addTask: (d, f) => {
+    const text = d.text.trim(); if (!text) return;
+    ensureDay(ui.day).tasks.push({ id: uid(), text, time: d.time || '', done: false });
+    buzz(8); save(); ui.focusAdd = true; render();
+  },
+  editTask: d => {
+    const day = ensureDay(ui.day), t = day.tasks.find(x => x.id === d.id); if (!t) return;
+    t.text = d.text.trim() || t.text; t.time = d.time || '';
+    if (d.date && d.date !== ui.day) { day.tasks = day.tasks.filter(x => x.id !== t.id); ensureDay(d.date).tasks.push(t); toast(`${fmtShort(d.date)} gününe taşındı`); }
+    save(); closeSheet(); render();
+  },
+  saveBook: d => {
+    const title = d.title.trim(); if (!title) return;
+    let b = state.books.find(x => x.id === d.id), finishing = false;
+    if (!b) { b = { id: uid(), addedAt: dkey(), finishedAt: null }; state.books.push(b); }
+    if (d.status === 'done' && b.status !== 'done') { finishing = true; b.finishedAt = dkey(); }
+    if (d.status !== 'done') b.finishedAt = null;
+    Object.assign(b, { title, author: d.author.trim(), status: d.status, rating: +d.rating || 0, quote: d.quote.trim() });
+    ui.bookTab = b.status; save(); closeSheet(); render();
+    if (finishing) setTimeout(() => award(`“${title}” bitti! Bir kitap daha rafında 📚`, { special: true }), 300);
+  },
+  saveGoal: d => {
+    const title = d.title.trim(); if (!title) return;
+    let g = state.goals.find(x => x.id === d.id);
+    if (!g) { g = { id: uid(), createdAt: dkey(), doneAt: null, steps: (d.steps || '').split('\n').map(s => s.trim()).filter(Boolean).map(text => ({ id: uid(), text, done: false })) }; state.goals.push(g); }
+    Object.assign(g, { title, emoji: d.emoji || '🎯', due: d.due || '', why: d.why.trim() });
+    save(); closeSheet(); render();
+  },
+  addStep: d => {
+    const g = state.goals.find(x => x.id === d.goalId), text = d.text.trim(); if (!g || !text) return;
+    g.steps.push({ id: uid(), text, done: false }); save(); render();
+    const inp = $(`[data-form=addStep] input[value="${g.id}"]`)?.parentElement.querySelector('[name=text]'); inp && inp.focus();
+  },
+  saveSettings: d => {
+    state.settings.name = d.name.trim() || 'Büşra'; state.settings.bookGoal = Math.max(1, +d.bookGoal || 12);
+    save(); closeSheet(); render(); toast('Kaydedildi 🐾');
+  },
+};
+
+/* ========================= olay bağlama ========================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACTIONS[el.dataset.act]; if (fn) { e.preventDefault(); fn(el.dataset.id, el, e); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]'); if (!f) return;
+  e.preventDefault(); FORMS[f.dataset.form](Object.fromEntries(new FormData(f)), f);
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-change=timerBook]')) { state.timer.bookId = e.target.value; save(); if (state.timer.running) render(); }
+});
+let noteT;
+document.addEventListener('input', e => {
+  if (e.target.id === 'dayNote') { const k = ui.day, v = e.target.value; clearTimeout(noteT); noteT = setTimeout(() => { ensureDay(k).note = v; save(); }, 300); }
+});
+
+function bindBoard() {
+  const board = $('#board'); if (!board) return;
+  $$('.placed', board).forEach(el => {
+    el.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); el.setPointerCapture(ev.pointerId);
+      const rect = board.getBoundingClientRect(), sx = ev.clientX, sy = ev.clientY; let moved = false, pos = null;
+      const move = m => {
+        if (!moved && Math.hypot(m.clientX - sx, m.clientY - sy) < 6) return;
+        moved = true;
+        pos = { x: Math.min(94, Math.max(6, (m.clientX - rect.left) / rect.width * 100)), y: Math.min(88, Math.max(12, (m.clientY - rect.top) / rect.height * 100)) };
+        el.style.left = pos.x + '%'; el.style.top = pos.y + '%';
+      };
+      const up = () => {
+        el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        const day = ensureDay(ui.day), st = day.stickers.find(s => s.id === el.dataset.id); if (!st) return;
+        if (moved && pos) { st.x = +pos.x.toFixed(1); st.y = +pos.y.toFixed(1); save(); }
+        else if (!moved && confirm('Bu sticker sayfadan kaldırılsın mı?')) { day.stickers = day.stickers.filter(s => s.id !== st.id); save(); render(); }
+      };
+      el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+  });
+}
+
+/* ========================= çizim döngüsü ========================= */
+const VIEWS = { today: viewToday, reading: viewReading, goals: viewGoals, album: viewAlbum };
+function render() {
+  $('#main').innerHTML = VIEWS[ui.tab]();
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === ui.tab));
+  bindBoard(); tick();
+  if (ui.focusAdd) { ui.focusAdd = false; $('[data-form=addTask] [name=text]')?.focus(); }
+}
+function tick() {
+  const T = state.timer, active = T.running || T.acc > 0, s = fmtClock(timerSec());
+  const d = $('#timerDisplay'); if (d) d.textContent = s;
+  const p = $('#timerPill'); p.classList.toggle('show', active && ui.tab !== 'reading');
+  if (active) p.textContent = `${T.running ? '📖' : '⏸'} ${s} ${T.running ? 'okunuyor' : 'molada'}`;
+}
+setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && ui.tab === 'today' && ui.day !== dkey() && ui._lastToday === ui.day) { ui.day = dkey(); render(); }
+  ui._lastToday = dkey();
+});
+ui._lastToday = dkey();
+
+render();
+if (!state.settings.welcomed) showWelcome(true);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
